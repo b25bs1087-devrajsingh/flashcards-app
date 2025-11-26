@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards Quiz App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .deck-title {
+            text-align: center;
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .progress {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .flashcard-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .show-answer-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .show-answer-btn:hover {
+            background: #5568d3;
+        }
+
+        .score-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .score-btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .knew-btn {
+            background: #4caf50;
+            color: white;
+        }
+
+        .knew-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .didnt-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .didnt-btn:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+        }
+
+        .score-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 1em;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #5a3a7d;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2em;
+            color: #333;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .score-display span {
+            color: #667eea;
+        }
+
+        .quiz-complete {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quiz-complete h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="deck-title">Data Science Flashcards</h1>
+        <div class="progress" id="progress">Card 1 of 10</div>
+
+        <div id="quiz-container">
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front" id="card-front">
+                        <p>Click "Show Answer" to reveal</p>
+                    </div>
+                    <div class="card-face card-back" id="card-back">
+                        <p>Answer will appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="show-answer-btn" id="show-answer-btn">Show Answer</button>
+
+            <div class="score-buttons">
+                <button class="score-btn knew-btn" id="knew-btn" disabled>✓ I knew it</button>
+                <button class="score-btn didnt-btn" id="didnt-btn" disabled>✗ I didn't</button>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn">← Previous</button>
+                <button class="nav-btn" id="next-btn">Next →</button>
+            </div>
+
+            <div class="score-display">
+                Score: <span id="score">0</span> / <span id="total-answered">0</span>
+            </div>
+        </div>
+
+        <div id="complete-screen" style="display: none;">
+            <div class="quiz-complete">
+                <h2>🎉 Quiz Complete!</h2>
+                <p style="font-size: 1.5em; margin: 20px 0;">
+                    Final Score: <span id="final-score" style="color: #667eea;">0</span> / <span id="final-total">10</span>
+                </p>
+                <p style="font-size: 1.2em; color: #666;">
+                    Percentage: <span id="percentage" style="color: #4caf50; font-weight: bold;">0%</span>
+                </p>
+                <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            { question: "What does SQL stand for?", answer: "Structured Query Language" },
+            { question: "What is a primary key?", answer: "A unique identifier for each record in a database table" },
+            { question: "What is supervised learning?", answer: "Machine learning where the model is trained on labeled data" },
+            { question: "What is a DataFrame in Pandas?", answer: "A 2-dimensional labeled data structure with columns of potentially different types" },
+            { question: "What does BMI stand for?", answer: "Body Mass Index" },
+            { question: "What is linear regression?", answer: "A statistical method to model the relationship between a dependent variable and one or more independent variables" },
+            { question: "What is overfitting?", answer: "When a model learns the training data too well, including noise, and performs poorly on new data" },
+            { question: "What is a JOIN in SQL?", answer: "A clause used to combine rows from two or more tables based on a related column" },
+            { question: "What is NumPy used for?", answer: "Scientific computing and working with arrays in Python" },
+            { question: "What is correlation?", answer: "A statistical measure that describes the strength and direction of a relationship between two variables" }
+        ];
+
+        let currentCardIndex = 0;
+        let score = 0;
+        let totalAnswered = 0;
+        let isFlipped = false;
+        let hasAnswered = false;
+
+        const flashcard = document.getElementById('flashcard');
+        const cardFront = document.getElementById('card-front');
+        const cardBack = document.getElementById('card-back');
+        const showAnswerBtn = document.getElementById('show-answer-btn');
+        const knewBtn = document.getElementById('knew-btn');
+        const didntBtn = document.getElementById('didnt-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressEl = document.getElementById('progress');
+        const scoreEl = document.getElementById('score');
+        const totalAnsweredEl = document.getElementById('total-answered');
+        const quizContainer = document.getElementById('quiz-container');
+        const completeScreen = document.getElementById('complete-screen');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function init() {
+            loadCard();
+            updateUI();
+        }
+
+        function loadCard() {
+            const card = flashcards[currentCardIndex];
+            cardFront.innerHTML = `<p>${card.question}</p>`;
+            cardBack.innerHTML = `<p>${card.answer}</p>`;
+            flashcard.classList.remove('flipped');
+            isFlipped = false;
+            hasAnswered = false;
+            showAnswerBtn.textContent = 'Show Answer';
+            knewBtn.disabled = true;
+            didntBtn.disabled = true;
+        }
+
+        showAnswerBtn.addEventListener('click', () => {
+            if (!isFlipped) {
+                flashcard.classList.add('flipped');
+                isFlipped = true;
+                showAnswerBtn.textContent = 'Hide Answer';
+                knewBtn.disabled = false;
+                didntBtn.disabled = false;
+            } else {
+                flashcard.classList.remove('flipped');
+                isFlipped = false;
+                showAnswerBtn.textContent = 'Show Answer';
+            }
+        });
+
+        knewBtn.addEventListener('click', () => {
+            if (!hasAnswered) {
+                score++;
+                totalAnswered++;
+                hasAnswered = true;
+                updateUI();
+                moveToNext();
+            }
+        });
+
+        didntBtn.addEventListener('click', () => {
+            if (!hasAnswered) {
+                totalAnswered++;
+                hasAnswered = true;
+                updateUI();
+                moveToNext();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                loadCard();
+                updateUI();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            moveToNext();
+        });
+
+        function moveToNext() {
+            if (currentCardIndex < flashcards.length - 1) {
+                currentCardIndex++;
+                loadCard();
+                updateUI();
+            } else {
+                showCompleteScreen();
+            }
+        }
+
+        function updateUI() {
+            progressEl.textContent = `Card ${currentCardIndex + 1} of ${flashcards.length}`;
+            scoreEl.textContent = score;
+            totalAnsweredEl.textContent = totalAnswered;
+            prevBtn.disabled = currentCardIndex === 0;
+            nextBtn.disabled = currentCardIndex === flashcards.length - 1 && !hasAnswered;
+        }
+
+        function showCompleteScreen() {
+            quizContainer.style.display = 'none';
+            completeScreen.style.display = 'block';
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-total').textContent = flashcards.length;
+            const percentage = Math.round((score / flashcards.length) * 100);
+            document.getElementById('percentage').textContent = percentage + '%';
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentCardIndex = 0;
+            score = 0;
+            totalAnswered = 0;
+            hasAnswered = false;
+            quizContainer.style.display = 'block';
+            completeScreen.style.display = 'none';
+            loadCard();
+            updateUI();
+        });
+
+        init();
+    </script>
+</body>
+</html>
+
