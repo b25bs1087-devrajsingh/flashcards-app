@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>a little something for you ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Caveat:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   ✦  a little garden — birthday microsite
+   Everything you'd want to change lives in the CONFIG block
+   near the bottom of this file (name, date, song, memories,
+   wishes, the letter). The design below stays put.
+   ========================================================= */
+ 
+:root{
+  --paper:      #FBF6EF;
+  --paper-2:    #FCFAF5;
+  --card:       #FFFFFF;
+  --ink:        #4B433C;
+  --ink-soft:   #7A6F65;
+  --ink-faint:  #A99C90;
+  --rose:       #E1899B;
+  --rose-deep:  #CB6C81;
+  --rose-ghost: #F6E7E4;
+  --heart:      #E5565B;
+  --line:       #EADDD4;
+  --line-dot:   #E3D2C8;
+  --gold:       #E9C98C;
+ 
+  --shadow-sm: 0 2px 10px rgba(120,90,70,.06);
+  --shadow-md: 0 14px 40px -18px rgba(120,84,66,.30), 0 4px 14px -8px rgba(120,84,66,.14);
+  --shadow-lg: 0 30px 70px -30px rgba(120,84,66,.38);
+ 
+  --serif: "Fraunces", Georgia, serif;
+  --hand:  "Caveat", "Segoe Script", cursive;
+  --sans:  "Quicksand", system-ui, -apple-system, sans-serif;
+ 
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-soft: cubic-bezier(.4,0,.2,1);
+}
+ 
+*{ box-sizing:border-box; margin:0; padding:0; }
+ 
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+ 
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 800px at 15% -10%, #FDF4EC 0%, transparent 60%),
+    radial-gradient(1000px 700px at 100% 0%, #FBEFF0 0%, transparent 55%),
+    linear-gradient(180deg, var(--paper-2), var(--paper) 40%, #FAF3EA 100%);
+  min-height:100vh;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+ 
+/* ---- floating petals (ambient) ---- */
+.petals{ position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+.petal{
+  position:absolute; top:-8vh; opacity:0;
+  animation:fall linear infinite;
+  will-change:transform, opacity;
+}
+@keyframes fall{
+  0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0; }
+  10%{ opacity:.9; }
+  90%{ opacity:.9; }
+  100%{ transform:translateY(112vh) translateX(var(--drift,20px)) rotate(320deg); opacity:0; }
+}
+ 
+/* ---- shared layout ---- */
+.wrap{ max-width:660px; margin:0 auto; padding:0 22px; position:relative; z-index:3; }
+ 
+.badge{
+  display:inline-flex; align-items:center; gap:.5em;
+  font-family:var(--sans); font-weight:600;
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--rose-deep);
+  background:var(--rose-ghost);
+  padding:.5em 1.1em; border-radius:999px;
+  border:1px solid #F0DAD6;
+}
+.badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--heart); }
+ 
+.eyebrow{
+  font-family:var(--sans); font-weight:600;
+  font-size:.66rem; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--ink-faint);
+}
+ 
+.serif-xl{
+  font-family:var(--serif); font-weight:500;
+  font-size:clamp(2.3rem, 8.5vw, 3.9rem);
+  line-height:1.02; letter-spacing:-.01em;
+  color:var(--ink);
+}
+.serif-lg{
+  font-family:var(--serif); font-weight:500;
+  font-size:clamp(1.9rem, 6vw, 2.7rem);
+  line-height:1.08; letter-spacing:-.01em;
+}
+.script{
+  font-family:var(--hand); font-weight:600;
+  color:var(--rose-deep);
+  font-size:clamp(1.7rem, 5.5vw, 2.4rem);
+  line-height:1;
+}
+.script .hh{ color:var(--heart); font-family:var(--sans); font-weight:400; font-size:.8em; }
+ 
+.divider{
+  display:flex; align-items:center; justify-content:center; gap:.9rem;
+  color:var(--rose); margin:0 auto;
+}
+.divider::before, .divider::after{
+  content:""; flex:1; max-width:120px; height:0;
+  border-top:2px dotted var(--line-dot);
+}
+.divider .star{ font-size:.9rem; color:var(--rose); }
+ 
+.body-copy{
+  color:var(--ink-soft); font-weight:500;
+  font-size:1.02rem; line-height:1.8;
+}
+ 
+/* ---- avatar sticker ---- */
+.avatar{
+  width:82px; height:82px; border-radius:50%;
+  background:var(--card); border:3px solid #fff;
+  box-shadow:var(--shadow-md);
+  display:grid; place-items:center; margin:0 auto;
+  position:relative;
+}
+.avatar svg{ width:56px; height:56px; }
+ 
+/* ============ SECTION: ENVELOPE / INTRO ============ */
+.intro{
+  min-height:100svh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  padding:60px 22px; position:relative;
+}
+.intro .badge{ margin-bottom:26px; }
+.intro .serif-xl{ font-style:italic; font-weight:400; }
+.intro .script{ margin-top:14px; }
+.floaty{ animation:floaty 4.5s var(--ease-soft) infinite; }
+@keyframes floaty{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-10px) } }
+ 
+.mochi{ margin:30px 0 6px; }
+.mochi svg{ width:96px; height:96px; }
+ 
+.envelope-btn{
+  appearance:none; border:none; background:none; cursor:pointer;
+  margin-top:6px; padding:8px; border-radius:20px;
+  transition:transform .5s var(--ease);
+}
+.envelope-btn:hover{ transform:translateY(-4px) scale(1.02); }
+.envelope-btn:focus-visible{ outline:3px solid var(--rose); outline-offset:6px; }
+.envelope-btn svg{ width:170px; height:auto; filter:drop-shadow(0 18px 26px rgba(150,110,70,.22)); }
+ 
+.env-flap{ transform-origin:50% 30%; transition:transform .8s var(--ease); }
+.envelope-btn.opened .env-flap{ transform:rotateX(172deg); }
+.env-letter-peek{ transform:translateY(6px); opacity:0; transition:transform .7s var(--ease) .15s, opacity .5s ease .15s; }
+.envelope-btn.opened .env-letter-peek{ transform:translateY(-30px); opacity:1; }
+ 
+.tap-hint{
+  margin-top:26px; font-family:var(--sans);
+  font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-faint); font-weight:600;
+  display:inline-flex; align-items:center; gap:.6em;
+}
+.tap-hint .arrow{ display:inline-block; animation:nudge 1.8s ease-in-out infinite; }
+@keyframes nudge{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(4px) } }
+ 
+/* ============ SECTION: GREETING ============ */
+.section{ padding:78px 0; }
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+ 
+.greet{ text-align:center; }
+.greet .avatar{ margin-bottom:22px; }
+.greet .badge{ margin-bottom:20px; }
+.greet .serif-xl{ margin-bottom:8px; }
+.greet .script{ margin-bottom:26px; }
+ 
+.greet .body-copy{ max-width:500px; margin:6px auto 34px; }
+ 
+/* ---- music player ---- */
+.player{
+  background:linear-gradient(180deg,#fff, #FFFBFA);
+  border:1px solid #F3E4E1; border-radius:22px;
+  padding:18px; display:flex; align-items:center; gap:16px;
+  box-shadow:var(--shadow-md); text-align:left; max-width:460px;
+  margin:0 auto;
+}
+.player .art{
+  width:58px; height:58px; border-radius:14px; flex:none;
+  background:radial-gradient(circle at 30% 25%, #FCE1E6, #F6C9D3 70%);
+  display:grid; place-items:center; box-shadow:inset 0 0 0 1px rgba(214,120,140,.18);
+}
+.player .art svg{ width:34px; height:34px; }
+.player .meta{ flex:1; min-width:0; }
+.player .track{ font-family:var(--serif); font-weight:600; font-size:1.02rem; color:var(--ink); }
+.player .track-sub{ font-family:var(--sans); font-weight:600; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); margin-top:2px; }
+.player .bar{ height:5px; border-radius:99px; background:#F1E3E0; margin-top:12px; position:relative; overflow:hidden; }
+.player .bar .fill{ position:absolute; inset:0 auto 0 0; width:0%; background:linear-gradient(90deg,var(--rose),var(--rose-deep)); border-radius:99px; transition:width .18s linear; }
+.player .time{ display:flex; justify-content:space-between; font-family:var(--sans); font-weight:600; font-size:.62rem; color:var(--ink-faint); margin-top:7px; letter-spacing:.04em; }
+.play-btn{
+  width:50px; height:50px; flex:none; border-radius:50%; cursor:pointer;
+  border:none; background:linear-gradient(180deg,var(--rose),var(--rose-deep));
+  display:grid; place-items:center; box-shadow:0 8px 18px -6px rgba(203,108,129,.6);
+  transition:transform .25s var(--ease);
+}
+.play-btn:hover{ transform:scale(1.06); }
+.play-btn:focus-visible{ outline:3px solid var(--rose-deep); outline-offset:3px; }
+.play-btn svg{ width:20px; height:20px; fill:#fff; }
+ 
+.player-note{
+  font-family:var(--hand); font-weight:500; color:var(--ink-soft);
+  font-size:1.28rem; line-height:1.35; text-align:center;
+  max-width:420px; margin:22px auto 0;
+}
+ 
+/* ---- pill button ---- */
+.pill{
+  appearance:none; cursor:pointer; border:none;
+  font-family:var(--sans); font-weight:600; font-size:.72rem;
+  letter-spacing:.2em; text-transform:uppercase; color:#fff;
+  background:linear-gradient(180deg,var(--rose),var(--rose-deep));
+  padding:.95em 1.8em; border-radius:999px;
+  box-shadow:0 12px 26px -12px rgba(203,108,129,.75);
+  display:inline-flex; align-items:center; gap:.7em;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.pill:hover{ transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(203,108,129,.85); }
+.pill:focus-visible{ outline:3px solid var(--rose-deep); outline-offset:4px; }
+.pill .a{ transition:transform .3s var(--ease); }
+.pill:hover .a{ transform:translateX(4px); }
+.cta-row{ text-align:center; margin-top:38px; }
+ 
+/* ============ SECTION: ALBUM ============ */
+.album-head{ text-align:center; margin-bottom:38px; }
+.album-head .serif-lg{ margin-bottom:8px; }
+.album-head .sub{ color:var(--ink-soft); font-weight:500; font-size:.98rem; }
+ 
+.carousel{ position:relative; display:flex; align-items:center; justify-content:center; gap:12px; }
+.nav-btn{
+  width:44px; height:44px; flex:none; border-radius:50%; cursor:pointer;
+  background:var(--card); border:1px solid var(--line);
+  display:grid; place-items:center; box-shadow:var(--shadow-sm);
+  transition:transform .25s var(--ease), background .25s;
+  color:var(--ink-soft);
+}
+.nav-btn:hover{ transform:scale(1.08); background:#fff; color:var(--rose-deep); }
+.nav-btn:focus-visible{ outline:3px solid var(--rose); outline-offset:3px; }
+.nav-btn svg{ width:16px; height:16px; }
+ 
+.stage{ flex:1; max-width:320px; perspective:1000px; }
+.polaroid{
+  background:#fff; border-radius:14px; padding:14px 14px 18px;
+  box-shadow:var(--shadow-md); position:relative;
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+}
+.polaroid .pic{
+  aspect-ratio:1/1; border-radius:8px; overflow:hidden;
+  background:linear-gradient(135deg,#FDEFF2,#FBF6EF);
+  display:grid; place-items:center; position:relative;
+}
+.polaroid .pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.polaroid .pic .doodle{ width:82%; height:82%; }
+.polaroid .mem-idx{
+  font-family:var(--sans); font-weight:600; font-size:.58rem;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ink-faint);
+  text-align:center; margin-top:14px;
+}
+.polaroid .cap{
+  font-family:var(--hand); font-weight:500; color:var(--ink-soft);
+  font-size:1.28rem; line-height:1.3; text-align:center; margin-top:4px;
+}
+.polaroid .tape{
+  position:absolute; top:-9px; left:50%; transform:translateX(-50%) rotate(-2deg);
+  width:78px; height:22px; background:rgba(235,201,140,.4);
+  border:1px solid rgba(220,180,120,.4); border-radius:2px;
+}
+.dots{ display:flex; gap:8px; justify-content:center; margin-top:26px; }
+.dots button{
+  width:8px; height:8px; border-radius:50%; border:none; cursor:pointer;
+  background:var(--line-dot); padding:0; transition:all .3s var(--ease);
+}
+.dots button.on{ background:var(--rose); width:22px; border-radius:99px; }
+ 
+/* ============ SECTION: WISHES ============ */
+.wishes-head{ text-align:center; margin-bottom:40px; }
+.wishes-head .serif-lg{ margin-bottom:8px; }
+.wishes-head .sub{ color:var(--ink-soft); font-weight:500; font-size:.98rem; }
+ 
+.cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.flip{ perspective:1200px; cursor:pointer; }
+.flip:focus-visible{ outline:none; }
+.flip:focus-visible .flip-inner{ outline:3px solid var(--rose); outline-offset:4px; border-radius:18px; }
+.flip-inner{
+  position:relative; width:100%; min-height:260px;
+  transform-style:preserve-3d; transition:transform .8s var(--ease);
+}
+.flip.open .flip-inner{ transform:rotateY(180deg); }
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:18px; padding:18px 14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.face-front .flower{ width:52px; height:52px; margin-bottom:16px; }
+.face-front .pick{
+  font-family:var(--sans); font-weight:600; font-size:.64rem;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ink-faint);
+}
+.face-back{ transform:rotateY(180deg); justify-content:flex-start; background:linear-gradient(180deg,#fff,#FFFCFB); }
+.face-back .btitle{
+  font-family:var(--sans); font-weight:600; font-size:.58rem;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--rose-deep);
+  margin:4px 0 12px; display:flex; align-items:center; gap:.4em;
+}
+.face-back .btitle::before, .face-back .btitle::after{ content:"✿"; font-size:.7em; color:var(--rose); }
+.face-back .wtext{
+  font-family:var(--hand); font-weight:500; color:var(--ink-soft);
+  font-size:1.16rem; line-height:1.32;
+}
+.vase{ display:flex; justify-content:center; margin-top:26px; }
+.vase svg{ width:120px; height:auto; }
+ 
+/* ============ SECTION: CLOSING + LETTER ============ */
+.closing{ text-align:center; }
+.close-card{
+  background:var(--card); border:1px solid var(--line); border-radius:26px;
+  padding:44px 26px 34px; box-shadow:var(--shadow-md); position:relative;
+  max-width:470px; margin:0 auto;
+}
+.close-card .avatar{ position:absolute; top:-41px; left:50%; transform:translateX(-50%); }
+.close-card .serif-lg{ margin:18px 0 14px; }
+.close-card .body-copy{ font-size:.98rem; margin-bottom:26px; }
+ 
+.letter{
+  overflow:hidden; max-height:0; opacity:0;
+  transition:max-height 1s var(--ease), opacity .7s ease, margin .7s var(--ease);
+  margin-top:0;
+}
+.letter.open{ max-height:2600px; opacity:1; margin-top:26px; }
+.letter-paper{
+  background:linear-gradient(180deg,#FEFCF7,#FBF7EF);
+  border:1px solid #EFE4D6; border-radius:24px;
+  padding:40px 30px; box-shadow:var(--shadow-md); text-align:left; position:relative;
+}
+.letter-paper .avatar{ margin-bottom:16px; }
+.letter-paper .eyebrow{ text-align:center; display:block; margin-bottom:10px; color:var(--rose-deep); }
+.letter-hi{
+  font-family:var(--hand); font-weight:700; color:var(--ink);
+  font-size:2rem; text-align:center; margin-bottom:8px;
+}
+.letter-paper .divider{ margin:18px auto 26px; }
+.letter-body p{
+  font-family:var(--sans); font-weight:500; color:var(--ink-soft);
+  font-size:1rem; line-height:1.85; margin-bottom:18px;
+}
+.letter-sign{ margin-top:26px; }
+.letter-sign .with{ font-family:var(--hand); font-weight:600; font-size:1.45rem; color:var(--ink-soft); }
+.letter-sign .from{
+  font-family:var(--sans); font-weight:600; font-size:.72rem;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--rose-deep); margin-top:8px;
+}
+.letter-heart{ text-align:center; color:var(--heart); font-size:1.4rem; margin-top:8px; }
+ 
+/* footer */
+.foot{
+  text-align:center; padding:50px 22px 60px;
+  font-family:var(--sans); font-weight:600; font-size:.66rem;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint);
+  position:relative; z-index:3;
+}
+.foot .hh{ color:var(--heart); }
+ 
+/* confetti burst layer */
+.burst{ position:fixed; inset:0; pointer-events:none; z-index:9; overflow:hidden; }
+.confetti{ position:absolute; will-change:transform,opacity; }
+ 
+/* responsive */
+@media (max-width:560px){
+  .cards{ grid-template-columns:1fr; }
+  .flip-inner{ min-height:180px; }
+  .face-back .wtext{ font-size:1.34rem; }
+  .player{ flex-wrap:wrap; }
+  .player .meta{ order:3; flex-basis:100%; }
+}
+ 
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .floaty{ animation:none !important; }
+}
+</style>
+</head>
+<body>
+ 
+<!-- ambient petals -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+ 
+<!-- ========== INTRO / ENVELOPE ========== -->
+<header class="intro">
+  <span class="badge"><span class="dot"></span>a birthday surprise</span>
+  <h1 class="serif-xl">a little something<br>for you</h1>
+  <p class="script" data-hbd>happy birthday <span class="hh">♡</span></p>
+ 
+  <div class="mochi floaty" aria-hidden="true">
+    <!-- little kitty holding a heart -->
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="100" rx="30" ry="6" fill="#000" opacity="0.05"/>
+      <path d="M40 42c-4-14-2-22 2-22s7 8 8 16" fill="#B9B0A8"/>
+      <path d="M80 42c4-14 2-22-2-22s-7 8-8 16" fill="#B9B0A8"/>
+      <ellipse cx="60" cy="66" rx="30" ry="28" fill="#C8C0B8"/>
+      <ellipse cx="60" cy="72" rx="20" ry="16" fill="#EDE8E2"/>
+      <circle cx="50" cy="62" r="3.4" fill="#4B433C"/>
+      <circle cx="70" cy="62" r="3.4" fill="#4B433C"/>
+      <path d="M56 70c1.5 2 6.5 2 8 0" stroke="#4B433C" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="44" cy="70" r="4" fill="#F3B9C4" opacity=".8"/>
+      <circle cx="76" cy="70" r="4" fill="#F3B9C4" opacity=".8"/>
+      <path d="M60 30c3-6 12-4 12 3 0 5-8 10-12 13-4-3-12-8-12-13 0-7 9-9 12-3z" fill="#E5565B"/>
+    </svg>
+  </div>
+ 
+  <button class="envelope-btn" id="envelope" aria-label="Open your card">
+    <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="30" width="184" height="104" rx="12" fill="#FBF3E6" stroke="#E4C9A0" stroke-width="2.5"/>
+      <rect class="env-letter-peek" x="30" y="14" width="140" height="86" rx="8" fill="#fff" stroke="#EFE0CF" stroke-width="2"/>
+      <path d="M8 42 L100 96 L192 42" stroke="#E4C9A0" stroke-width="2.5" fill="none"/>
+      <path d="M8 134 L78 84" stroke="#E4C9A0" stroke-width="2.5" fill="none"/>
+      <path d="M192 134 L122 84" stroke="#E4C9A0" stroke-width="2.5" fill="none"/>
+      <path class="env-flap" d="M8 42 L100 12 L192 42 L100 96 Z" fill="#FCEFE0" stroke="#E4C9A0" stroke-width="2.5"/>
+      <circle cx="100" cy="52" r="11" fill="#E5565B"/>
+      <path d="M100 46c1.6-3 6-2 6 1.4 0 2.4-4 5-6 6.6-2-1.6-6-4.2-6-6.6 0-3.4 4.4-4.4 6-1.4z" fill="#fff"/>
+    </svg>
+  </button>
+ 
+  <p class="tap-hint">tap to open <span class="arrow">↓</span></p>
+</header>
+ 
+<!-- ========== GREETING ========== -->
+<main>
+<section class="section" id="greeting">
+  <div class="wrap greet">
+    <div class="avatar reveal" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="58" rx="30" ry="27" fill="#F6C9D3"/>
+        <path d="M32 40c-3-6-8-4-8 2M68 40c3-6 8-4 8 2" stroke="#E9A7B6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="41" cy="55" r="3" fill="#7A5560"/>
+        <circle cx="59" cy="55" r="3" fill="#7A5560"/>
+        <path d="M46 62c1.5 2 6.5 2 8 0" stroke="#7A5560" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="36" cy="62" r="4" fill="#EF9BAE" opacity=".7"/>
+        <circle cx="64" cy="62" r="4" fill="#EF9BAE" opacity=".7"/>
+      </svg>
+    </div>
+    <span class="badge reveal"><span class="dot"></span>only for you</span>
+    <h2 class="serif-xl reveal">Happy Birthday</h2>
+    <p class="script reveal" data-name-heart></p>
+ 
+    <div class="divider reveal" style="margin:6px auto 30px;"><span class="star">✳</span></div>
+ 
+    <p class="body-copy reveal">Today is yours. A whole little garden of wishes — for every laugh we've shared, every silly moment, and every reason you make the world a little brighter. Pause for a second, and let me say it properly.</p>
+ 
+    <div class="reveal">
+      <div class="player">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M15 8v18a5 5 0 1 1-3-4.6V12l14-3v13a5 5 0 1 1-3-4.6V6L15 8z" fill="#D06E82"/></svg>
+        </div>
+        <div class="meta">
+          <div class="track" data-song-title>A song for your day</div>
+          <div class="track-sub">with love</div>
+          <div class="bar"><span class="fill" id="pfill"></span></div>
+          <div class="time"><span id="ptime">0:00</span><span id="pdur">0:00</span></div>
+        </div>
+        <button class="play-btn" id="play" aria-label="Play the song">
+          <svg id="play-ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <p class="player-note" data-song-note>press play — i picked this one because it always reminds me of you.</p>
+    </div>
+ 
+    <div class="cta-row reveal">
+      <a class="pill" href="#album">see our little album <span class="a">→</span></a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ========== ALBUM ========== -->
+<section class="section" id="album">
+  <div class="wrap">
+    <div class="album-head reveal">
+      <h2 class="serif-lg">our little album</h2>
+      <p class="sub">a few of my favourite moments with you ♡</p>
+    </div>
+    <div class="carousel reveal">
+      <button class="nav-btn" id="prev" aria-label="Previous memory">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="stage">
+        <div class="polaroid" id="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="pic" id="mem-pic"></div>
+          <div class="mem-idx" id="mem-idx"></div>
+          <div class="cap" id="mem-cap"></div>
+        </div>
+      </div>
+      <button class="nav-btn" id="next" aria-label="Next memory">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+ 
+<!-- ========== WISHES ========== -->
+<section class="section" id="wishes">
+  <div class="wrap">
+    <div class="wishes-head reveal">
+      <h2 class="serif-lg">a tiny bouquet of birthday wishes</h2>
+      <p class="sub">pick each flower — there's a little wish inside ♡</p>
+    </div>
+    <div class="cards reveal" id="cards"></div>
+    <div class="vase reveal" aria-hidden="true">
+      <svg viewBox="0 0 150 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 24 C45 32 105 32 132 24 L117 62 C100 76 50 76 33 62 Z"
+              fill="#FBF3E6" stroke="#E4C9A0" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="75" cy="24" rx="57" ry="9" fill="#FCEFE0" stroke="#E4C9A0" stroke-width="2.6"/>
+        <ellipse cx="52" cy="48" rx="7" ry="11" fill="#fff" opacity=".45"/>
+      </svg>
+    </div>
+  </div>
+</section>
+ 
+<!-- ========== CLOSING + LETTER ========== -->
+<section class="section" id="closing">
+  <div class="wrap closing">
+    <div class="close-card reveal">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="38" cy="60" rx="20" ry="18" fill="#C8C0B8"/>
+          <ellipse cx="62" cy="60" rx="20" ry="18" fill="#B9B0A8"/>
+          <circle cx="33" cy="58" r="2.6" fill="#4B433C"/><circle cx="43" cy="58" r="2.6" fill="#4B433C"/>
+          <circle cx="57" cy="58" r="2.6" fill="#4B433C"/><circle cx="67" cy="58" r="2.6" fill="#4B433C"/>
+          <path d="M45 34c2.5-5 10-3.5 10 2.4 0 4.2-6.5 8.4-10 11-3.5-2.6-10-6.8-10-11 0-5.9 7.5-7.4 10-2.4z" fill="#E5565B"/>
+        </svg>
+      </div>
+      <h2 class="serif-lg" data-hbd>happy birthday ♡</h2>
+      <p class="body-copy">thank you for being you — for the patience, the late-night talks, the silly inside jokes. i hope today feels as gentle and special as you've always made my days feel.</p>
+      <button class="pill" id="letter-toggle">read my letter <span class="a">→</span></button>
+    </div>
+ 
+    <div class="letter" id="letter">
+      <div class="letter-paper">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="58" rx="30" ry="27" fill="#F6C9D3"/>
+            <path d="M32 40c-3-6-8-4-8 2M68 40c3-6 8-4 8 2" stroke="#E9A7B6" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="41" cy="55" r="3" fill="#7A5560"/><circle cx="59" cy="55" r="3" fill="#7A5560"/>
+            <path d="M45 62c2 3 8 3 10 0" stroke="#7A5560" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="36" cy="62" r="4" fill="#EF9BAE" opacity=".7"/><circle cx="64" cy="62" r="4" fill="#EF9BAE" opacity=".7"/>
+          </svg>
+        </div>
+        <span class="eyebrow">✦ a letter, just for you ✦</span>
+        <div class="letter-hi" data-letter-hi></div>
+        <div class="divider"><span class="star">✳</span></div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-sign">
+          <div class="with">with all my love,</div>
+          <div class="from" data-signoff>— your friend</div>
+        </div>
+        <div class="letter-heart">♡</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+ 
+<footer class="foot">
+  made with <span class="hh">♡</span> · <span data-foot-date></span>
+</footer>
+ 
+<script>
+/* =========================================================
+   ✦  CONFIG — change everything about your card right here
+   ========================================================= */
+const CONFIG = {
+  // who it's for (used in the greeting + letter salutation)
+  name: "Madam Jii",
+ 
+  // the birthday — month is 1–12, day is 1–31
+  birthday: { month: 10, day: 24 },   // ← 24 October
+ 
+  // the song card
+  song: {
+    title: "A song for your day",
+    note: "press play — i picked this one because it always reminds me of you.",
+    // OPTIONAL: paste an mp3 URL to play a real song instead of the built-in melody.
+    // leave "" to use the gentle melody that plays with no external file.
+    audioUrl: "",
+    durationSec: 210        // shown as the track length (3:30) — only used for the built-in melody
+  },
+ 
+  // the photo album. add real photos by putting a URL in `img`.
+  // leave img:"" to show the hand-drawn placeholder doodle.
+  memories: [
+    { img:"", cap:"the very first time we talked for hours and didn't even notice." },
+    { img:"", cap:"ordinary days with you have always been my favourite ones." },
+    { img:"", cap:"every silly photo we were too busy laughing to take properly." },
+    { img:"", cap:"the plans we made at 2am that we still haven't done (yet)." },
+    { img:"", cap:"and all the little moments still waiting to happen this year." }
+  ],
+ 
+  // the three wish cards
+  wishes: [
+    { title:"the way you laugh",
+      text:"your laugh is one of those sounds that just makes a whole room feel warmer. wishing you a year full of the moments that bring it out again and again." },
+    { title:"the way you show up",
+      text:"you remember the small things — the worry from a Tuesday, the random text on a hard day. it always feels like being seen, not just heard. wishing you the same softness back." },
+    { title:"the year ahead",
+      text:"may this year be kinder than the last. may every new chapter bring you good food, better naps, and people who love you exactly the way you deserve." }
+  ],
+ 
+  // the hidden letter
+  letter: {
+    salutation: "My Madam Jii,",
+    paragraphs: [
+      "there's no card big enough for everything i'd like to say — so i made you a little garden instead, with a song, our pictures, and a few of my favourite wishes for the year ahead.",
+      "thank you for the small and unseen things — the way you check in, the jokes only we get, the quiet patience when i'm being a little too much. i noticed. i still notice.",
+      "i hope today you feel celebrated. i hope you eat something delicious that you didn't have to make, and someone reminds you that you're loved (you are). most of all, i hope this whole year — for one full trip around the sun — feels exactly the way you've always made me feel: completely, completely loved."
+    ],
+    signoff: "— your dev"
+  }
+};
+ 
+/* ---------- tiny helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ 
+/* ---------- fill in text from CONFIG ---------- */
+$("[data-name-heart]").innerHTML = CONFIG.name + ' <span class="hh">♡</span>';
+$("[data-song-title]").textContent = CONFIG.song.title;
+$("[data-song-note]").textContent = CONFIG.song.note;
+$("[data-letter-hi]").textContent = CONFIG.letter.salutation;
+$("[data-signoff]").textContent = CONFIG.letter.signoff;
+$("#letter-body").innerHTML = CONFIG.letter.paragraphs.map(p=>`<p>${p}</p>`).join("");
+ 
+$("[data-foot-date]").textContent = `${CONFIG.birthday.day} ${cap(MONTHS[CONFIG.birthday.month-1])}`;
+ 
+function cap(w){ return w.charAt(0).toUpperCase()+w.slice(1); }
+ 
+/* ---------- floating petals ---------- */
+(function petals(){
+  const layer = $("#petals");
+  const colors = ["#F3C6CE","#F6D9C4","#DCD3EC","#CFE3D6","#F5E7BE","#F7C9D6"];
+  const N = reduced ? 0 : 16;
+  for(let i=0;i<N;i++){
+    const p = document.createElement("div");
+    p.className = "petal";
+    const size = 8 + Math.random()*12;
+    const c = colors[i % colors.length];
+    p.style.left = Math.random()*100 + "vw";
+    p.style.width = size+"px"; p.style.height = size+"px";
+    p.style.setProperty("--drift", (Math.random()*120-60)+"px");
+    p.style.animationDuration = (11 + Math.random()*12)+"s";
+    p.style.animationDelay = (-Math.random()*20)+"s";
+    // alternate between petal shapes and tiny hearts
+    if(i%4===0){
+      p.style.background = c;
+      p.innerHTML = "";
+      p.style.borderRadius = "50% 0 50% 50%";
+    } else if(i%4===1){
+      p.innerHTML = `<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M10 6C11 3 16 3.5 16 7.5c0 3-4.5 6-6 8-1.5-2-6-5-6-8C4 3.5 9 3 10 6z" fill="${c}"/></svg>`;
+      p.style.background = "transparent";
+    } else {
+      p.style.background = c;
+      p.style.borderRadius = i%2 ? "40% 60% 60% 40% / 60% 40% 60% 40%" : "50%";
+    }
+    p.style.opacity = 0;
+    layer.appendChild(p);
+  }
+})();
+ 
+/* ---------- confetti burst ---------- */
+function burst(x, y, count=44){
+  if(reduced) return;
+  const layer = $("#burst");
+  const colors = ["#E5565B","#F3C6CE","#E1899B","#F5E7BE","#CFE3D6","#DCD3EC","#F6D9C4"];
+  for(let i=0;i<count;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const sz = 6 + Math.random()*8;
+    const col = colors[Math.floor(Math.random()*colors.length)];
+    const heart = Math.random() < .35;
+    if(heart){
+      c.innerHTML = `<svg viewBox="0 0 20 20" width="${sz+4}" height="${sz+4}"><path d="M10 6C11 3 16 3.5 16 7.5c0 3-4.5 6-6 8-1.5-2-6-5-6-8C4 3.5 9 3 10 6z" fill="${col}"/></svg>`;
+    } else {
+      c.style.width = sz+"px"; c.style.height = sz*0.66+"px";
+      c.style.background = col; c.style.borderRadius = "2px";
+    }
+    c.style.left = x+"px"; c.style.top = y+"px";
+    layer.appendChild(c);
+    const ang = Math.random()*Math.PI*2;
+    const dist = 60 + Math.random()*180;
+    const dx = Math.cos(ang)*dist;
+    const dy = Math.sin(ang)*dist - 60;
+    const rot = (Math.random()*720-360);
+    c.animate([
+      { transform:`translate(0,0) rotate(0deg)`, opacity:1 },
+      { transform:`translate(${dx}px, ${dy + 260}px) rotate(${rot}deg)`, opacity:0 }
+    ], { duration: 1400 + Math.random()*900, easing:"cubic-bezier(.2,.6,.3,1)" }).onfinish = ()=> c.remove();
+  }
+}
+ 
+/* ---------- envelope open ---------- */
+const env = $("#envelope");
+env.addEventListener("click", ()=>{
+  env.classList.add("opened");
+  const r = env.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, 50);
+  setTimeout(()=> $("#greeting").scrollIntoView({behavior: reduced?"auto":"smooth"}), 620);
+});
+ 
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold:.14 });
+$$(".reveal").forEach((el,i)=>{ el.style.transitionDelay = (Math.min(i,4)*70)+"ms"; io.observe(el); });
+ 
+/* ---------- music player (built-in gentle melody or real audio) ---------- */
+(function music(){
+  const btn = $("#play"), ico = $("#play-ico"), fill = $("#pfill");
+  const tEl = $("#ptime"), dEl = $("#pdur");
+  const PLAY = 'M8 5v14l11-7z';
+  const PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
+  let playing = false, raf = null, start = 0, elapsed = 0;
+ 
+  const useReal = !!CONFIG.song.audioUrl;
+  let audio = null;
+  if(useReal){ audio = new Audio(CONFIG.song.audioUrl); audio.preload = "metadata"; }
+  const DUR = useReal ? null : CONFIG.song.durationSec;
+ 
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  dEl.textContent = fmt(useReal ? 0 : DUR);
+  if(useReal){ audio.addEventListener("loadedmetadata", ()=> dEl.textContent = fmt(audio.duration||0)); }
+ 
+  // ---- built-in theme: an original warm piano-ish melody (Em–C–G–D). no file, no copyright ----
+  const NOTE = {
+    'C4':261.63,'D4':293.66,'E4':329.63,'F#4':369.99,'G4':392.00,'A4':440.00,'B4':493.88,
+    'C5':523.25,'D5':587.33,'E5':659.25,'F#5':739.99,'G5':783.99,'A5':880.00,
+    'G3':196.00,'A3':220.00,'B3':246.94,
+    'C2':65.41,'D2':73.42,'E2':82.41,'G2':98.00
+  };
+  const BPM = 74, BEAT = 60/BPM, BAR = BEAT*4;
+  const BARS = [
+    { chord:['E4','G4','B4'], bass:'E2' },  // Em
+    { chord:['C4','E4','G4'], bass:'C2' },  // C
+    { chord:['G3','B3','D4'], bass:'G2' },  // G
+    { chord:['D4','F#4','A4'], bass:'D2' }  // D
+  ];
+  const MELODY = [   // {n, d(beats)} — 4 bars = 16 beats, then it loops
+    {n:'E5',d:1},{n:'D5',d:1},{n:'B4',d:1},{n:'D5',d:1},
+    {n:'C5',d:1},{n:'B4',d:1},{n:'G4',d:1},{n:'A4',d:1},
+    {n:'B4',d:1},{n:'D5',d:1},{n:'G5',d:.5},{n:'F#5',d:.5},{n:'D5',d:1},
+    {n:'A4',d:1},{n:'F#4',d:1},{n:'A4',d:1},{n:null,d:1}
+  ];
+  const LOOP = BAR*4;
+ 
+  let ctx=null, master=null, out=null, echoNode=null, sched=null, nextLoop=0;
+  function ensureCtx(){
+    if(ctx) return;
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 1;              // dry bus
+    echoNode = ctx.createDelay(); echoNode.delayTime.value = BEAT*0.75;
+    const fb = ctx.createGain(); fb.gain.value = 0.22;
+    const wet = ctx.createGain(); wet.gain.value = 0.30;
+    const lp = ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=3000; lp.Q.value=0.3;
+    out = ctx.createGain(); out.gain.value = 0.0001;               // faded on start/stop
+    echoNode.connect(fb); fb.connect(echoNode); echoNode.connect(wet);
+    master.connect(lp); wet.connect(lp); lp.connect(out); out.connect(ctx.destination);
+  }
+  function voice(freq, t, dur, opt){
+    opt = opt || {};
+    const type = opt.type||"sine", gain = opt.gain||0.16, attack = opt.attack||0.012;
+    const osc = ctx.createOscillator(); osc.type = type; osc.frequency.value = freq;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t+attack);
+    g.gain.exponentialRampToValueAtTime(0.0006, t+dur);
+    osc.connect(g); g.connect(master);
+    if(opt.echo) g.connect(echoNode);
+    osc.start(t); osc.stop(t+dur+0.06);
+    if(opt.oct){                                                   // soft octave shimmer on melody
+      const o2 = ctx.createOscillator(); o2.type="sine"; o2.frequency.value = freq*2;
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.exponentialRampToValueAtTime(gain*0.28, t+attack);
+      g2.gain.exponentialRampToValueAtTime(0.0006, t+dur);
+      o2.connect(g2); g2.connect(master);
+      o2.start(t); o2.stop(t+dur+0.06);
+    }
+  }
+  function scheduleLoop(T){
+    BARS.forEach((b,i)=>{
+      const bt = T + i*BAR;
+      b.chord.forEach(nm => voice(NOTE[nm], bt, BAR*0.98, {type:"sine", gain:0.05, attack:0.25}));
+      voice(NOTE[b.bass], bt, BAR*0.9, {type:"triangle", gain:0.12, attack:0.02});
+    });
+    let beat = 0;
+    MELODY.forEach(m=>{
+      if(m.n) voice(NOTE[m.n], T + beat*BEAT, Math.max(BEAT*m.d*1.6, BEAT*0.9),
+                    {type:"triangle", gain:0.17, attack:0.012, echo:true, oct:true});
+      beat += m.d;
+    });
+  }
+  function startSynth(){
+    ensureCtx();
+    if(ctx.state==="suspended") ctx.resume();
+    out.gain.cancelScheduledValues(ctx.currentTime);
+    out.gain.setValueAtTime(Math.max(out.gain.value,0.0001), ctx.currentTime);
+    out.gain.exponentialRampToValueAtTime(0.85, ctx.currentTime+0.5);
+    nextLoop = ctx.currentTime + 0.12;
+    const pump = ()=>{ while(nextLoop < ctx.currentTime + 0.6){ scheduleLoop(nextLoop); nextLoop += LOOP; } };
+    pump(); sched = setInterval(pump, 120);
+  }
+  function stopSynth(){
+    if(!ctx) return;
+    out.gain.cancelScheduledValues(ctx.currentTime);
+    out.gain.setValueAtTime(Math.max(out.gain.value,0.0001), ctx.currentTime);
+    out.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.3);
+    clearInterval(sched); sched=null;
+  }
+ 
+  function loop(){
+    if(useReal){
+      const cur = audio.currentTime, dur = audio.duration||1;
+      fill.style.width = (cur/dur*100)+"%";
+      tEl.textContent = fmt(cur);
+    } else {
+      elapsed = (performance.now()-start)/1000;
+      if(elapsed >= DUR){ elapsed = 0; start = performance.now(); } // loop the melody
+      fill.style.width = (elapsed/DUR*100)+"%";
+      tEl.textContent = fmt(elapsed);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+ 
+  function play(){
+    playing = true; ico.setAttribute("d", PAUSE); btn.setAttribute("aria-label","Pause the song");
+    if(useReal){ audio.play(); } else { startSynth(); start = performance.now()-elapsed*1000; }
+    loop();
+  }
+  function pause(){
+    playing = false; ico.setAttribute("d", PLAY); btn.setAttribute("aria-label","Play the song");
+    if(useReal){ audio.pause(); } else { stopSynth(); }
+    cancelAnimationFrame(raf);
+  }
+  btn.addEventListener("click", ()=> playing ? pause() : play());
+  if(useReal){ audio.addEventListener("ended", ()=> pause()); }
+})();
+ 
+/* ---------- album carousel ---------- */
+(function album(){
+  const mems = CONFIG.memories;
+  const pic = $("#mem-pic"), idx = $("#mem-idx"), cap = $("#mem-cap");
+  const dots = $("#dots"), poly = $("#polaroid");
+  let i = 0;
+ 
+  const doodle = `<svg class="doodle" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- HAPPY BIRTHDAY text -->
+      <path d="M18 22l-4 8M9 20l6-4 6 4" stroke="#4B433C" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <text x="70" y="30" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="22" fill="#4B433C">HAPPY BIRTHDAY</text>
+      <path d="M104 16c2-4 8-3 8 1.5 0 3-5 6-8 8-3-2-8-5-8-8 0-4.5 6-5.5 8-1.5z" fill="#E5565B"/>
+      <!-- cake -->
+      <rect x="30" y="86" width="42" height="26" rx="4" fill="#F6C9D3" stroke="#4B433C" stroke-width="2"/>
+      <path d="M30 96c6 4 12 0 21 0s15 4 21 0" stroke="#E5565B" stroke-width="2" fill="none"/>
+      <ellipse cx="51" cy="112" rx="30" ry="5" fill="#FDEFF2" stroke="#4B433C" stroke-width="2"/>
+      <rect x="49" y="72" width="4" height="14" fill="#C9B6E4"/>
+      <path d="M51 64c2 3 0 8-2 8s-2-5 2-8z" fill="#F5D77E"/>
+      <!-- little cloud character -->
+      <path d="M92 96c-6 0-10-4-10-9s5-9 10-9c1-6 12-6 13 0 6 0 9 4 9 9s-4 9-10 9c-2 4-10 4-12 0z" fill="#fff" stroke="#4B433C" stroke-width="2"/>
+      <circle cx="94" cy="88" r="1.7" fill="#4B433C"/><circle cx="104" cy="88" r="1.7" fill="#4B433C"/>
+      <path d="M96 93c2 2 4 2 6 0" stroke="#4B433C" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <circle cx="90" cy="91" r="2.4" fill="#F6C9D3" opacity=".8"/><circle cx="108" cy="91" r="2.4" fill="#F6C9D3" opacity=".8"/>
+    </svg>`;
+ 
+  mems.forEach((_,k)=>{
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Memory "+(k+1));
+    if(k===0) b.className="on";
+    b.addEventListener("click", ()=> go(k));
+    dots.appendChild(b);
+  });
+ 
+  function render(){
+    const m = mems[i];
+    pic.innerHTML = m.img ? `<img src="${m.img}" alt="a memory" loading="lazy">` : doodle;
+    idx.textContent = `memory ${String(i+1).padStart(2,"0")} / ${String(mems.length).padStart(2,"0")}`;
+    cap.textContent = m.cap;
+    $$("#dots button").forEach((d,k)=> d.classList.toggle("on", k===i));
+  }
+  function go(k, dir=0){
+    if(reduced){ i=(k+mems.length)%mems.length; render(); return; }
+    poly.style.opacity = "0";
+    poly.style.transform = `translateX(${dir*-18}px)`;
+    setTimeout(()=>{
+      i = (k+mems.length)%mems.length; render();
+      poly.style.transform = `translateX(${dir*18}px)`;
+      requestAnimationFrame(()=>{ poly.style.opacity="1"; poly.style.transform="translateX(0)"; });
+    }, 220);
+  }
+  $("#next").addEventListener("click", ()=> go(i+1, 1));
+  $("#prev").addEventListener("click", ()=> go(i-1, -1));
+  document.addEventListener("keydown", e=>{
+    if(e.key==="ArrowRight") go(i+1,1);
+    if(e.key==="ArrowLeft") go(i-1,-1);
+  });
+  // swipe
+  let sx=0;
+  $(".stage").addEventListener("touchstart", e=> sx=e.touches[0].clientX, {passive:true});
+  $(".stage").addEventListener("touchend", e=>{
+    const dx = e.changedTouches[0].clientX - sx;
+    if(Math.abs(dx)>40) dx<0 ? go(i+1,1) : go(i-1,-1);
+  }, {passive:true});
+ 
+  render();
+})();
+ 
+/* ---------- wish flip cards ---------- */
+(function wishes(){
+  const box = $("#cards");
+  const flowers = [
+    `<svg class="flower" viewBox="0 0 60 60"><g fill="#E9A7B6"><ellipse cx="30" cy="16" rx="7" ry="12"/><ellipse cx="30" cy="44" rx="7" ry="12"/><ellipse cx="16" cy="30" rx="12" ry="7"/><ellipse cx="44" cy="30" rx="12" ry="7"/></g><circle cx="30" cy="30" r="8" fill="#F5D77E"/></svg>`,
+    `<svg class="flower" viewBox="0 0 60 60"><g fill="#C9B6E4"><path d="M30 8l6 16-6 6-6-6z"/><path d="M52 30l-16 6-6-6 6-6z"/><path d="M30 52l-6-16 6-6 6 6z"/><path d="M8 30l16-6 6 6-6 6z"/></g><circle cx="30" cy="30" r="7" fill="#F5D77E"/></svg>`,
+    `<svg class="flower" viewBox="0 0 60 60"><g fill="#EAB8A0"><circle cx="30" cy="14" r="8"/><circle cx="46" cy="26" r="8"/><circle cx="40" cy="44" r="8"/><circle cx="20" cy="44" r="8"/><circle cx="14" cy="26" r="8"/></g><circle cx="30" cy="30" r="8" fill="#F3C6CE"/></svg>`
+  ];
+  CONFIG.wishes.forEach((w,i)=>{
+    const el = document.createElement("div");
+    el.className = "flip";
+    el.tabIndex = 0;
+    el.setAttribute("role","button");
+    el.setAttribute("aria-label", "Open wish: "+w.title);
+    el.innerHTML = `
+      <div class="flip-inner">
+        <div class="face face-front">
+          ${flowers[i % flowers.length]}
+          <div class="pick">pick me</div>
+        </div>
+        <div class="face face-back">
+          <div class="btitle">${w.title}</div>
+          <div class="wtext">${w.text}</div>
+        </div>
+      </div>`;
+    const toggle = ()=>{
+      el.classList.toggle("open");
+      if(el.classList.contains("open")){
+        const r = el.getBoundingClientRect();
+        burst(r.left + r.width/2, r.top + r.height/2, 20);
+      }
+    };
+    el.addEventListener("click", toggle);
+    el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+    box.appendChild(el);
+  });
+})();
+ 
+/* ---------- letter reveal ---------- */
+(function letter(){
+  const btn = $("#letter-toggle"), panel = $("#letter");
+  btn.addEventListener("click", ()=>{
+    const open = panel.classList.toggle("open");
+    btn.innerHTML = open ? 'close the letter <span class="a">↑</span>' : 'read my letter <span class="a">→</span>';
+    if(open){
+      setTimeout(()=> panel.scrollIntoView({behavior: reduced?"auto":"smooth", block:"start"}), 200);
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top, 26);
+    }
+  });
+})();
+</script>
+</body>
+</html>
